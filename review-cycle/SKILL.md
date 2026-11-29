@@ -8,8 +8,8 @@ disable-model-invocation: true
 
 Run an independent review cycle with optional re-runs on a set of changes, either local uncommitted changes or a PR.
 
-The subagents should remain independent. Keep your briefs to the subagents neutral, do not impose your opinions or
-reasoning about any of the changes. Once a subagent returns with findings, you can then re-evaluate as needed.
+The reviewers should remain independent. Keep your briefs to the reviewers neutral, do not impose your opinions or
+reasoning about any of the changes. Once a reviewer returns with findings, you can then re-evaluate as needed.
 
 ## 1. Identify blast radius
 
@@ -17,9 +17,9 @@ Spawn a subagent and `blast-radius` the changes.
 
 ## 2. Review
 
-Spawn two subagents, one Claude Opus and one Gemini 4 Neon (laungh Neon via `local-agent-pi` with a wrapper subagent) and `review-code` your changes. If you cannot reach all providers, or a named member is unavailable, report it instead of substituting.
+Gather your reviewer delegates using `delegates`. Spawn two delegates and `review-code` your changes.
 
-Ask the subagents for a score out of 10. Count each full review pass as one round. Verify and validate findings, and fix if necessary. A fresh review after fixes starts a new round. 
+Ask the reviewers for a score out of 10. Count each full review pass as one round. Verify and validate findings, and fix if necessary. A fresh review after fixes starts a new round. 
 
 If you agree with the recommendations, make the changes and request a fresh
 review after. Continue this process until the review reaches a satisfactory score for all reviewers or if the max number of rounds is exhausted:
@@ -49,4 +49,3 @@ If any of the reviewers gives no score, write no score. Do not invent one.
 
 Do not let repeated reviews result in scope creep. It is your job to fight to
 keep scope limited.
-

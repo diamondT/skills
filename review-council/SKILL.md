@@ -13,9 +13,11 @@ reasoning about any of the changes.
 
 ## Order of operations
 
-You have two groups of specialists under your command: reviewers and voters.
+You have two groups of specialist delegates under your command: reviewers and voters.
 
-First, spawn two subagents in parallel, one Claude Opus and one Gemini 4 Neon (launch Neon, via pi ACP using `local-agent-pi` with a wrapper subagent) and `review-code` your changes. Ask the subagents for a score out of 10.
+Gather your delegates using `delegates`.
+
+Spawn two reviewer subagents in parallel and `review-code` your changes. Ask the subagents for a score out of 10.
 
 Once they report back with the findings, spawn one subagent and ask them to vote on the reviewers' findings. The voter should not re-review the code, just offer their opinion on the first group's findings. Voter should vote on each finding, either yes or no. The voter should *not* offer suggestions and/or try to identify additional findings, their work is to vote on existing findings only. Voter should not judge each finding solely based on the classification (critical/high/medium/etc) that the initial reviewer gave, but they should re-evaluate the criticality as well as the finding itself. Instruct the voter to downvote any findings that would result in scope creep.
 
