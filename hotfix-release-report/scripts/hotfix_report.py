@@ -14,6 +14,18 @@ TO = (
     '"CHYTIRIS, NIKOS" <n.chytiris@publicnext.gr>, '
     '"MELISSIANOU MARIA" <m.melissianou@publicnext.gr>'
 )
+CC = (
+    '"BAKOPOULOS,ANDREAS" <a.bakopoulos@publicnext.gr>, '
+    '"CHATZIGEORGIOU VALERIOS" <v.chatzigeorgiou@publicnext.gr>, '
+    '"CHRISTODOULOU, DIMITRIS" <d.christodoulou@publicnext.gr>, '
+    '"DALOGLOU,ALEXIOS" <a.daloglou@publicnext.gr>, '
+    '"DEDOUSI MARIA" <m.dedousi@publicnext.gr>, '
+    '"DRITSAS,LEFTERIS" <l.dritsas@publicnext.gr>, '
+    '"KARPETA ATHINA" <a.karpeta@publicnext.gr>, '
+    '"MARIA MANTA" <ma.manta@publicnext.gr>, '
+    '"SAMPERIS, NIKOS" <n.samperis@publicnext.gr>, '
+    '"TSITSES, ALEXANDROS" <a.tsitses@publicnext.gr>'
+)
 HEADERS = ("Issue", "Issue Type", "Issue Description")
 CELL = 'style="border:1px solid #999;padding:4px 8px"'
 
@@ -106,6 +118,7 @@ def cmd_eml(a):
     msg = EmailMessage()
     msg["Subject"] = SUBJECT
     msg["To"] = TO
+    msg["Cc"] = CC
     msg["X-Unsent"] = "1"
     msg.set_content(text)
     msg.add_alternative(body, subtype="html")

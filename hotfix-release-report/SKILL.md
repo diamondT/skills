@@ -28,6 +28,7 @@ title already exists, auth failures, an issue stuck before Done.
 | Jira workflow | `Ready for Production` → `Verification` → `Done` |
 | Email subject | `NextCommerce Production release` |
 | Email To | v.skaraki, p.panagakou, n.chytiris, m.melissianou `@publicnext.gr` (`TO` in the script) |
+| Email Cc | a.bakopoulos, v.chatzigeorgiou, d.christodoulou, a.daloglou, m.dedousi, l.dritsas, a.karpeta, ma.manta, n.samperis, a.tsitses `@publicnext.gr` (`CC` in the script) |
 | API token | `~/.config/atlassian/token` (scoped, `create:page`) |
 
 ## Setup
@@ -116,7 +117,7 @@ explorer.exe "$(wslpath -w "$W/hotfix-release.eml")"; true
 
 - There's no email tool, so the draft is an `.eml` with `X-Unsent: 1`. Outlook opens it as a new editable message. Never send anything.
 - `explorer.exe` returns exit code 1 even on success, so ignore it.
-- `To:` is prefilled from `TO` in the script.
+- `To:` and `Cc:` are prefilled from `TO` and `CC` in the script.
 
 The body is fixed and was agreed with the user. Keep the lowercase "all," / "thanks,"
 exactly as below: the user corrected an attempt to capitalise them.
