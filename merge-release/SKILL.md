@@ -42,7 +42,7 @@ Build and test your branch according to each project's instructions (if any).
 
 ## Step 6 — Push and open the PR
 
-use `create-pr-and-merge`, no ticket, target next, message "merge <RELEASE_BRANCH> into next"
+use `create-pr-and-merge`, no ticket, target next, strategy fast_forward
 
 ## Step 9 — Local cleanup
 
