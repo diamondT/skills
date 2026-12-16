@@ -25,9 +25,10 @@ Gather your reviewer delegates using `delegates`. Spawn two delegates and `revie
 Ask the reviewers for a score out of 10. Count each full review pass as one round. Verify and validate findings, and fix
 if necessary. A fresh review after fixes starts a new round.
 
-If you agree with the recommendations, make the changes and request a fresh
-review after. Continue this process until the review reaches a satisfactory score for all reviewers or if the max number
-of rounds is exhausted:
+If you agree with the recommendations, make the changes and request a fresh review after on the new changes only. Each
+new review round should run on the previous round's fixes, not on the entire set of changes. Only the first round runs
+on everything. Continue this process until the review reaches a satisfactory score for all reviewers or if the max
+number of rounds is exhausted:
 
 | Output level | Minimum review score | Maximum rounds to run |
 |--------------|----------------------|-----------------------|
